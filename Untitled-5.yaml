@@ -1,0 +1,6 @@
+# dev (Electron + Vite, backend already running on 8000)
+npm install
+npm run electron:dev
+
+# build Windows EXE
+npm run build:win

@@ -1,0 +1,40 @@
+// package.json (root)
+{
+  "name": "drum-separation-studio",
+  "version": "1.0.0",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "electron:dev": "concurrently \"npm:dev\" \"npm:electron:start\"",
+    "electron:start": "wait-on http://localhost:5173 && electron .",
+    "build:frontend": "vite build",
+    "build:win": "npm run build:frontend && electron-builder"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.0",
+    "electron": "^34.0.0",
+    "concurrently": "^9.0.0",
+    "wait-on": "^8.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.buildwhilebleeding.drumseparation",
+    "productName": "Drum Separation Studio",
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis"
+    }
+  }
+}
